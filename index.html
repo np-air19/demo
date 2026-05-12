@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NineGravity — WCEU 2026 · Editorial v5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@200;300;400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --royal:#2563EB; --plum:#1A0533;
+    --plum-80:rgba(26,5,51,.82); --plum-60:rgba(26,5,51,.6); --plum-12:rgba(26,5,51,.12);
+    --cream:#F5F0E8; --cream-2:#FBF8F3; --coral:#E8758A; --violet:#835AFF;
+    --panel-w:396px; --panel-h:840px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#0B0118;color:var(--plum);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  /* v6 typography: italic emphasis uses Instrument Serif throughout */
+  em{font-family:"Instrument Serif",serif !important;font-style:italic !important;font-weight:400 !important;letter-spacing:-0.005em}
+  .page-bg{
+    min-height:100vh;
+    background:radial-gradient(70% 40% at 95% 5%, rgba(232,117,138,.20), transparent 60%),
+               radial-gradient(60% 40% at 5% 95%, rgba(131,90,255,.18), transparent 60%),
+               #0B0118;
+    padding:48px 24px 96px;
+  }
+  .toolbar{max-width:1280px;margin:0 auto 48px;display:flex;justify-content:space-between;align-items:flex-end;color:#E8E0F0}
+  .toolbar .left{display:flex;flex-direction:column;gap:6px}
+  .toolbar .kicker{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#B49AFF}
+  .toolbar .title{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:28px;color:#fff;letter-spacing:-0.01em}
+  .toolbar .right{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#9C8AB8;text-align:right}
+  .stage{max-width:1320px;margin:0 auto}
+  .section-label{color:#B49AFF;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin:56px 0 18px;display:flex;align-items:center;gap:14px}
+  .section-label::before,.section-label::after{content:"";flex:1;height:1px;background:rgba(180,154,255,.18)}
+  .section-label .num{color:#FFD2DC;font-style:italic;font-family:"Manrope",sans-serif;font-size:13px;letter-spacing:0;text-transform:none}
+  .spread{display:flex;justify-content:center;flex-wrap:wrap}
+  .spread .panel + .panel{border-left:1px dashed rgba(255,255,255,.10)}
+  .panel{width:var(--panel-w);height:var(--panel-h);position:relative;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.65),0 8px 16px rgba(0,0,0,.25);color:var(--plum)}
+
+  .eyebrow{font-family:"DM Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-60);display:flex;align-items:center;gap:9px}
+  .eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--coral);position:relative;flex:0 0 6px}
+  .eyebrow .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--coral);opacity:.35;animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.5);opacity:.6}100%{transform:scale(2.4);opacity:0}}
+
+  .p1{background-image:url("assets/generated/hero1_coral_violet.png");background-size:cover;background-position:center;color:#fff}
+  .p1::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(26,5,51,.18) 0%, transparent 35%, transparent 60%, rgba(26,5,51,.55) 100%)}
+  .p1 .inner{position:relative;z-index:2;height:100%;padding:38px 32px;display:flex;flex-direction:column;justify-content:space-between}
+  .p1 .top{display:flex;flex-direction:column;gap:24px}
+  .p1 .eb{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:9px}
+  .p1 .eb .pulse{width:6px;height:6px;border-radius:50%;background:#fff;position:relative}
+  .p1 .eb .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:#fff;opacity:.4;animation:pulse 1.8s ease-out infinite}
+  .p1 .question{font-family:"Manrope",sans-serif;font-weight:300;font-size:64px;line-height:.94;color:#fff;letter-spacing:-0.03em}
+  .p1 .question em{font-style:italic;color:#FFEEF2}
+  .p1 .bottom{display:flex;flex-direction:column;gap:8px}
+  .p1 .preface{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:18px;color:rgba(255,255,255,.92)}
+  .p1 .big{font-family:"Manrope",sans-serif;font-weight:300;font-size:108px;line-height:.92;color:#fff;letter-spacing:-0.05em;text-shadow:0 2px 30px rgba(26,5,51,.25)}
+  .p1 .big em{font-style:italic;font-weight:300}
+  .p1 .kit{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:24px;color:#fff;margin-top:-6px}
+  .p1 .kit-tag{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:24px;color:#fff;margin-top:6px;line-height:1.15;letter-spacing:-0.01em}
+  .p1 .footer{display:flex;justify-content:flex-start;align-items:center;color:rgba(255,255,255,.85);padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+  .p1 .ng-mark{height:18px;width:auto;display:block;filter:brightness(0) invert(1)}
+  .p1 .brand-mk{font-family:"Manrope",sans-serif;font-style:italic;font-weight:400;font-size:18px;letter-spacing:-0.01em;text-transform:none;display:flex;align-items:center;gap:8px}
+  .p1 .brand-mk .dot{width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block}
+
+  .p2{background-image:url("assets/backgrounds/background1.png");background-size:cover;background-position:center;background-color:var(--cream)}
+  .p2::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,232,.15) 0%,rgba(245,240,232,.55) 60%,rgba(245,240,232,.85) 100%);pointer-events:none}
+  .p2 .inner{position:relative;z-index:2;height:100%;padding:48px 34px 36px;display:flex;flex-direction:column;gap:24px}
+  .p2 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:48px;line-height:.98;letter-spacing:-0.025em;color:var(--plum)}
+  .p2 .h em{font-style:italic;color:var(--royal)}
+  .p2 .lede{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:17px;line-height:1.4;color:var(--plum-80);max-width:30ch}
+  .p2 .pillars{margin-top:auto;display:flex;flex-direction:column;padding:20px 0;border-top:1px solid var(--plum);border-bottom:1px solid var(--plum)}
+  .p2 .pillar{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:14px;padding:14px 0}
+  .p2 .pillar + .pillar{border-top:1px solid var(--plum-12)}
+  .p2 .pillar .pn{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:28px;color:var(--coral);line-height:1}
+  .p2 .pillar .pl{font-family:"Manrope",sans-serif;font-weight:300;font-size:22px;color:var(--plum);letter-spacing:-0.015em}
+  .p2 .pillar .pl em{font-style:italic}
+  .p2 .pillar svg{width:22px;height:22px;stroke:var(--plum);stroke-width:1.4;fill:none}
+  .p2 .closing{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:19px;color:var(--plum);line-height:1.3}
+  .p2 .partners,.p5 .partners{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--plum-12)}
+  .p5 .partners{border-bottom:1px solid var(--plum-12)}
+  .lock-auto{height:18px;width:auto;display:block}
+  .partners.single{justify-content:center}
+  .auto-badge{display:flex;flex-direction:column;align-items:center;gap:11px}
+  .auto-badge .lock-auto{height:20px}
+  .auto-badge .label{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum-60);line-height:1}
+  .lock-clutch{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .lock-clutch img{height:18px;width:auto;display:block}
+  .lock-clutch .rating{display:flex;align-items:center;gap:6px}
+  .lock-clutch .rating .stars{font-size:11px;letter-spacing:1px;color:#FFB81C;line-height:1}
+  .lock-clutch .rating .meta{font-family:"DM Mono",monospace;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--plum-60)}
+
+  .p3{background-image:url("assets/backgrounds/background2.png");background-size:cover;background-position:center;background-color:var(--cream-2)}
+  .p3::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,232,.15) 0%,rgba(245,240,232,.55) 60%,rgba(245,240,232,.85) 100%);pointer-events:none}
+  .p3::after{content:"";position:absolute;inset:0;background:rgba(245,240,232,.30);pointer-events:none}
+  .p3 .inner{position:relative;z-index:2;height:100%;padding:42px 30px 34px;display:flex;flex-direction:column}
+  .p3 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:42px;line-height:.98;letter-spacing:-0.025em;color:var(--plum);margin-top:14px}
+  .p3 .h em{font-style:italic;color:var(--coral)}
+  .p3 .stats{display:flex;margin-top:24px;border-top:1px solid var(--plum);border-bottom:1px solid var(--plum-12)}
+  .p3 .stat{flex:1;padding:14px 0;display:flex;flex-direction:column;gap:2px}
+  .p3 .stat .n{font-family:"Manrope",sans-serif;font-weight:300;font-size:24px;color:var(--plum);letter-spacing:-0.03em;line-height:1}
+  .p3 .stat .n em{font-style:italic;color:var(--coral)}
+  .p3 .stat .l{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.22em;color:var(--plum-60);text-transform:uppercase;margin-top:4px}
+  .p3 .stats{margin-top:18px;margin-bottom:26px}
+  .p3 .stat{padding:14px 0 !important}
+  .p3 .kit-list{margin-top:0;border-top:1px solid var(--plum-12)}
+  .p3 .krow{display:grid;grid-template-columns:24px 1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--plum-12)}
+  .p3 .krow .kn{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--plum-60);line-height:1}
+  .p3 .krow .knm{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--plum);line-height:1.2;letter-spacing:-0.005em}
+  .p3 .krow .kv{font-family:"DM Mono",monospace;font-size:9.5px;color:var(--plum);letter-spacing:.04em}
+  .p3 .krow .kdots{display:flex;gap:3px}
+  .p3 .krow .kdots i{width:5px;height:5px;border-radius:50%;background:var(--plum-12);display:block}
+  .p3 .krow .kdots i.on-1{background:var(--violet)}
+  .p3 .krow .kdots i.on-2{background:var(--royal)}
+  .p3 .krow .kdots i.on-3{background:var(--coral)}
+  .p3 .kit-legend{margin-top:7px;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.16em;color:var(--plum-60);display:flex;gap:14px;text-transform:uppercase}
+  .p3 .kit-legend i{width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+  .p3 .gifts-eb{margin-top:14px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.3em;color:var(--plum-60);text-transform:uppercase}
+  .p3 .gifts{display:flex;flex-direction:column;margin-top:6px}
+  .p3 .gift{display:grid;grid-template-columns:36px 1fr auto;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--plum-12)}
+  .p3 .gift .gnum{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:24px;color:var(--violet);line-height:1}
+  .p3 .gift .gtitle{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:18px;line-height:1.18;color:var(--plum);letter-spacing:-0.01em;max-width:24ch}
+  .p3 .gift .gsub{font-family:"DM Mono",monospace;font-size:8.5px;letter-spacing:.22em;color:var(--plum-60);text-transform:uppercase;margin-top:4px}
+  .p3 .gift .price{font-family:"Manrope",sans-serif;font-weight:400;font-size:14px;color:var(--coral);white-space:nowrap;letter-spacing:-0.01em}
+  .p3 .plus{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+  .p3 .plus .l{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:18px;color:var(--plum)}
+  .p3 .plus .l em{color:var(--coral);font-style:italic;font-weight:400;font-size:22px}
+  .p3 .plus .arr{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:24px;color:var(--coral)}
+  .p3 .qrline{margin-top:auto;padding-top:18px;border-top:1px solid var(--plum);display:flex;align-items:center;gap:14px}
+  .p3 .qr{width:72px;height:72px;flex:0 0 72px;background:#fff;padding:4px}
+  .p3 .qrline .meta{display:flex;flex-direction:column;gap:4px}
+  .p3 .qrline .cta{font-family:"Manrope",sans-serif;font-weight:300;font-size:18px;color:var(--plum);letter-spacing:-0.015em;line-height:1.1}
+  .p3 .qrline .cta em{font-style:italic;color:var(--coral)}
+  .p3 .qrline .url{font-family:"DM Mono",monospace;font-size:8.5px;letter-spacing:.06em;color:var(--plum-60)}
+
+  .p4{background-image:url("assets/backgrounds/background3.png");background-size:cover;background-position:center;background-color:var(--cream)}
+  .p4::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,232,.15) 0%,rgba(245,240,232,.55) 60%,rgba(245,240,232,.85) 100%);pointer-events:none}
+  .p4 .inner{position:relative;z-index:2;height:100%;padding:42px 30px 34px;display:flex;flex-direction:column}
+  .p4 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:38px;line-height:.98;letter-spacing:-0.025em;color:var(--plum);margin-top:14px}
+  .p4 .h em{font-style:italic;color:var(--royal)}
+  .p4 .callout{margin-top:18px;padding:16px 0;border-top:1px solid var(--plum);border-bottom:1px solid var(--plum);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:flex-start}
+  .p4 .callout .quote{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:32px;line-height:1;color:var(--coral)}
+  .p4 .callout p{font-family:"Manrope",sans-serif;font-weight:300;font-size:13.5px;line-height:1.45;color:var(--plum)}
+  .p4 .callout p em{font-style:italic;color:var(--coral);font-weight:400}
+  .p4 .tiers{margin-top:18px}
+  .p4 .tier{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--plum-12);position:relative}
+  .p4 .tier .marker{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:18px;color:var(--plum-60);line-height:1}
+  .p4 .tier.t1 .marker{color:var(--violet)}
+  .p4 .tier.t2 .marker{color:var(--royal)}
+  .p4 .tier.t3 .marker{color:var(--coral)}
+  .p4 .tier .tn{font-family:"Manrope",sans-serif;font-weight:400;font-size:18px;color:var(--plum);letter-spacing:-0.015em;line-height:1.1}
+  .p4 .tier .tn em{font-style:italic;font-weight:300}
+  .p4 .tier .tsub{font-family:"DM Mono",monospace;font-size:8.5px;letter-spacing:.18em;color:var(--plum-60);text-transform:uppercase;margin-top:3px}
+  .p4 .tier .tclaim{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:13px;color:var(--plum-80);text-align:right;line-height:1.3;max-width:14ch}
+  .p4 .tier.popular::before{content:"Most popular";position:absolute;left:30px;top:-8px;font-family:"DM Mono",monospace;font-size:7.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--coral);background:var(--cream);padding:0 8px}
+  .p4 .menu-eb{margin-top:20px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.3em;color:var(--plum-60);text-transform:uppercase}
+  .p4 .menu{margin-top:6px;border-top:1px solid var(--plum)}
+  .p4 .audience{margin-top:18px}
+  .p4 .audience .aud-eb{font-family:"DM Mono",monospace;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-60)}
+  .p4 .audience .aud-h{font-family:"Manrope",sans-serif;font-weight:300;font-size:22px;line-height:1.18;letter-spacing:-0.02em;color:var(--plum);margin-top:8px}
+  .p4 .audience .aud-h em{font-style:italic;color:var(--coral)}
+  .p4 .audience ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--plum-12)}
+  .p4 .audience li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--plum-12);font-family:"Manrope",sans-serif;font-weight:300;font-size:13.5px;color:var(--plum);line-height:1.25;letter-spacing:-0.005em}
+  .p4 .audience li .n{font-style:italic;font-size:14px;color:var(--coral);line-height:1}
+  .p4 .audience li em{font-style:italic}
+  .p4 .contact-line{margin-top:auto;padding-top:14px;font-family:"DM Mono",monospace;font-size:9px;letter-spacing:.14em;color:var(--plum-60);text-align:center}
+  .p4 .row{display:grid;grid-template-columns:24px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--plum-12)}
+  .p4 .row .gn{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--plum-60);line-height:1}
+  .p4 .row .gnm{font-family:"Manrope",sans-serif;font-weight:500;font-size:11px;color:var(--plum);line-height:1.2}
+  .p4 .row .price{font-family:"DM Mono",monospace;font-size:10px;color:var(--plum);letter-spacing:.04em}
+  .p4 .row .dots{display:flex;gap:3px}
+  .p4 .row .dots i{width:5px;height:5px;border-radius:50%;background:var(--plum-12);display:block}
+  .p4 .row .dots i.on-1{background:var(--violet)}
+  .p4 .row .dots i.on-2{background:var(--royal)}
+  .p4 .row .dots i.on-3{background:var(--coral)}
+  .p4 .legend{margin-top:8px;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.18em;color:var(--plum-60);display:flex;gap:14px}
+  .p4 .legend i{width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+
+  .p5{background:var(--cream)}
+  .p5::before{content:"";position:absolute;top:0;right:0;width:60%;height:40%;background-image:url("assets/generated/hero1_coral_violet.png");background-size:cover;background-position:left center;-webkit-mask-image:radial-gradient(closest-side at 100% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(closest-side at 100% 0%,#000 30%,transparent 75%);opacity:.95}
+  .p5 .inner{position:relative;z-index:2;height:100%;padding:42px 30px 32px;display:flex;flex-direction:column}
+  .p5 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:38px;line-height:.98;letter-spacing:-0.025em;color:var(--plum);margin-top:14px;max-width:11ch}
+  .p5 .h em{font-style:italic;color:var(--violet)}
+  .p5 .trust{margin-top:24px;display:flex;flex-direction:column;border-top:1px solid var(--plum)}
+  .p5 .trust .item{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--plum-12)}
+  .p5 .trust .item .n{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--coral);line-height:1}
+  .p5 .trust .item .l{font-family:"Manrope",sans-serif;font-weight:300;font-size:15px;color:var(--plum);letter-spacing:-0.01em}
+  .p5 .trust .item .l em{font-style:italic;color:var(--royal)}
+  .p5 .partners{margin-top:18px}
+  .p5 .final{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+  .p5 .final .h2{font-family:"Manrope",sans-serif;font-weight:300;font-size:28px;line-height:1.02;color:var(--plum);letter-spacing:-0.025em}
+  .p5 .final .h2 em{font-style:italic;color:var(--coral)}
+  .p5 .qrline{display:flex;align-items:center;gap:14px}
+  .p5 .qr{width:74px;height:74px;flex:0 0 74px;background:#fff;padding:4px}
+  .p5 .meta{display:flex;flex-direction:column;gap:3px}
+  .p5 .meta .sub{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:13px;color:var(--plum-80);line-height:1.3}
+  .p5 .meta .url{font-family:"DM Mono",monospace;font-size:8.5px;letter-spacing:.06em;color:var(--royal)}
+  .p5 .meta .email{font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.06em;color:var(--plum-60)}
+  .p5 .footer-mark{margin-top:14px;display:flex;justify-content:flex-start;align-items:center;padding-top:14px;border-top:1px solid var(--plum-12)}
+  .p5 .ng-mark{height:16px;width:auto;display:block}
+  .p5 .footer-mark .brand{font-family:"Manrope",sans-serif;font-style:italic;font-weight:400;font-size:14px;letter-spacing:-0.01em;text-transform:none;color:var(--plum);display:flex;align-items:center;gap:6px}
+  .p5 .footer-mark .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--plum);display:inline-block}
+
+  /* p6 — Skip the inbox · QR contact */
+  .p6{background-image:url("assets/backgrounds/background1.png");background-size:cover;background-position:center;background-color:var(--cream)}
+  .p6::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,232,.20) 0%,rgba(245,240,232,.55) 55%,rgba(245,240,232,.88) 100%);pointer-events:none}
+  .p6 .inner{position:relative;z-index:2;height:100%;padding:42px 30px 34px;display:flex;flex-direction:column}
+  .p6 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:42px;line-height:.98;letter-spacing:-0.025em;color:var(--plum);margin-top:14px;display:flex;flex-direction:column;gap:6px}
+  .p6 .h em{font-style:italic;color:var(--royal)}
+  .p6 .h .title-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .p6 .text-icon{width:42px;height:42px;flex:0 0 42px;color:var(--coral);filter:drop-shadow(0 2px 6px rgba(232,117,138,.25))}
+  .p6 .text-icon svg{width:100%;height:100%;display:block}
+  .p6 .body{margin-top:16px;font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.4;color:var(--plum-80);max-width:30ch;padding-bottom:18px;border-bottom:1px solid var(--plum-12)}
+  .p6 .qr-stage{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0}
+  .p6 .qr-big{width:200px;height:200px;background:#fff;padding:10px;box-shadow:0 8px 24px rgba(26,5,51,.10)}
+  .p6 .qr-caption{font-family:"Manrope",sans-serif;font-weight:300;font-size:18px;color:var(--plum);letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+  .p6 .qr-caption em{font-style:italic;color:var(--coral)}
+  .p6 .qr-caption .arr{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:22px;color:var(--coral);line-height:1}
+  .p6 .qr-sub{margin-top:-6px;font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--plum-60);letter-spacing:-0.005em}
+  .p6 .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--plum-12);display:flex;justify-content:center;align-items:center}
+  .p6 .foot .ng-mark{height:16px;width:auto;display:block}
+
+  /* p7 — Stay in touch · Form */
+  .p7{background-image:url("assets/backgrounds/background2.png");background-size:cover;background-position:center;background-color:var(--cream-2)}
+  .p7::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,240,232,.20) 0%,rgba(245,240,232,.55) 55%,rgba(245,240,232,.88) 100%);pointer-events:none}
+  .p7 .inner{position:relative;z-index:2;height:100%;padding:42px 30px 34px;display:flex;flex-direction:column}
+  .p7 .h{font-family:"Manrope",sans-serif;font-weight:300;font-size:42px;line-height:.98;letter-spacing:-0.025em;color:var(--plum);margin-top:14px}
+  .p7 .h em{font-style:italic;color:var(--coral)}
+  .p7 .body{margin-top:16px;font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.4;color:var(--plum-80);max-width:30ch;padding-bottom:18px;border-bottom:1px solid var(--plum)}
+  .p7 .form{margin-top:64px;display:flex;flex-direction:column;gap:26px}
+  .p7 .field{display:flex;flex-direction:column;gap:8px}
+  .p7 .field .lbl{font-family:"DM Mono",monospace;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-60)}
+  .p7 .field .line{height:22px;border-bottom:1px solid var(--plum)}
+  .p7 .form-emoji{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .p7 .form-emoji .ico{width:44px;height:44px;color:var(--coral);filter:drop-shadow(0 6px 16px rgba(232,117,138,.28))}
+  .p7 .form-emoji .ico svg{width:100%;height:100%;display:block}
+  .p7 .form-emoji .note{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;font-size:14px;color:var(--plum);letter-spacing:-0.005em}
+  .p7 .form-emoji .note em{font-style:italic;color:var(--coral)}
+  .p7 .no-field{margin-top:auto;display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;padding-bottom:10px}
+  .p7 .no-field .lbl{font-family:"DM Mono",monospace;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum-60);line-height:1;padding-bottom:2px}
+  .p7 .no-field .line{width:84px;height:18px;border-bottom:1px solid var(--plum)}
+  .p7 .foot{padding-top:14px;border-top:1px solid var(--plum-12);display:flex;justify-content:center;align-items:center}
+  .p7 .foot .ng-mark{height:16px;width:auto;display:block}
+
+  .qr img,.qr canvas,.qr-big img,.qr-big canvas{width:100%!important;height:100%!important;display:block}
+
+  .notes{max-width:880px;margin:80px auto 0;color:#CFC3E0;font-family:"Manrope",sans-serif;font-size:13.5px;line-height:1.65}
+  .notes h2{font-family:"Manrope",sans-serif;font-style:italic;font-weight:300;color:#fff;font-size:28px;letter-spacing:-0.02em;margin-bottom:14px}
+  .notes p{margin-bottom:10px}
+  .notes ul{padding-left:18px;margin-bottom:10px}
+  .notes code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:3px;font-family:"DM Mono",monospace;font-size:12px;color:#FFD2DC}
+
+  @page{size:99mm 210mm;margin:0}
+  @media print{
+    html,body{margin:0;padding:0;background:#fff}
+    .page-bg{background:#fff;padding:0;min-height:0}
+    .toolbar,.section-label,.notes{display:none!important}
+    .stage{max-width:none;margin:0}
+    .spread{display:block;margin:0}
+    .panel{
+      width:99mm !important;height:210mm !important;
+      box-shadow:none !important;border:0 !important;
+      page-break-after:always;break-after:page;
+      margin:0;
+    }
+    .panel:last-child{page-break-after:auto;break-after:auto}
+    .panel + .panel{border-left:0 !important}
+  }
+</style>
+</head>
+<body>
+<div class="page-bg">
+  <div class="toolbar">
+    <div class="left">
+      <div class="kicker">VARIANT 5 · EDITORIAL</div>
+      <div class="title">Fraunces &amp; <em>Inter Tight</em></div>
+    </div>
+    <div class="right">DL 4-PANEL ROLLFOLD<br>99 × 210 MM · &lt; 220 WORDS<br>ARTWORK BY FREEPIK · MYSTIC</div>
+  </div>
+  <div class="stage">
+
+    <div class="section-label"><span class="num">i.</span> Outside spread · Back · Front</div>
+    <div class="spread">
+
+      <div class="panel p5">
+        <div class="inner">
+          <div class="eyebrow">TRUST &amp; PROTECTION</div>
+          <h2 class="h">Your clients are<br>Yours. We stay<br><em>Invisible</em>.</h2>
+          <div class="trust">
+            <div class="item"><span class="n">i.</span><span class="l">NDA before <em>day one</em></span></div>
+            <div class="item"><span class="n">ii.</span><span class="l">Zero direct client contact</span></div>
+            <div class="item"><span class="n">iii.</span><span class="l">No say in your <em>pricing</em></span></div>
+            <div class="item"><span class="n">iv.</span><span class="l">Internal NDAs with our team</span></div>
+            <div class="item"><span class="n">v.</span><span class="l">Your tools, your accounts</span></div>
+            <div class="item"><span class="n">vi.</span><span class="l">Invisible to them, transparent to you</span></div>
+          </div>
+          <div class="partners single">
+            <div class="auto-badge">
+              <img class="lock-auto" src="assets/logos/automattic.svg" alt="Automattic">
+              <div class="label">Agency Partner</div>
+            </div>
+          </div>
+          <div class="final">
+            <div class="h2">Ready to claim<br>your <em>kit</em>?</div>
+            <div class="qrline">
+              <div class="qr" id="ed_qr5"></div>
+              <div class="meta">
+                <div class="sub">Scan, find us at WCEU,<br>or email us directly.</div>
+                <div class="url">ninegravity.com/wceu</div>
+                <div class="email">hello@ninegravity.com</div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-mark">
+            <img class="ng-mark" src="assets/logos/ng-logo.png" alt="NineGravity">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p1">
+        <div class="inner">
+          <div class="top">
+            <div class="eb">WORDCAMP EUROPE · 2026 EDITION</div>
+            <h1 class="question">Tired of empty<br><em>swag?</em></h1>
+          </div>
+          <div class="bottom">
+            <div class="preface">— here's a —</div>
+            <div class="big"><em>$13K</em></div>
+            <div class="kit">Welcome Kit.</div>
+            <div class="kit-tag">with personalised gifts,<br>just for you.</div>
+          </div>
+          <div class="footer">
+            <img class="ng-mark" src="assets/logos/ng-logo.png" alt="NineGravity">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><span class="num">ii.</span> Inside spread · Story · Welcome Kit · Tiers</div>
+    <div class="spread">
+
+      <div class="panel p2">
+        <div class="inner">
+          <div class="eyebrow">— WORDPRESS SPECIALIST STUDIO —</div>
+          <h2 class="h">WordPress,<br>done <em>properly</em>.</h2>
+          <p class="lede">Four years building, auditing and maintaining 100+ WordPress sites for agencies and founders across three continents.</p>
+          <div class="pillars">
+            <div class="pillar">
+              <span class="pn">i.</span><span class="pl"><em>Delivery</em></span>
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="pillar">
+              <span class="pn">ii.</span><span class="pl"><em>Marketing</em></span>
+              <svg viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8z"/><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6"/></svg>
+            </div>
+            <div class="pillar">
+              <span class="pn">iii.</span><span class="pl"><em>Sales</em></span>
+              <svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            </div>
+          </div>
+          <div class="closing">Three sides of<br>agency growth. <em>One partner.</em></div>
+          <div class="partners single">
+            <div class="auto-badge">
+              <img class="lock-auto" src="assets/logos/automattic.svg" alt="Automattic">
+              <div class="label">Agency Partner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p3">
+        <div class="inner">
+          <div class="eyebrow">EXCLUSIVE TO WCEU 2026</div>
+          <h2 class="h">Your Partner<br><em>Welcome Kit</em>.</h2>
+          <div class="stats">
+            <div class="stat"><span class="n"><em>8</em></span><span class="l">Gifts</span></div>
+            <div class="stat"><span class="n"><em>3</em></span><span class="l">Tiers</span></div>
+            <div class="stat"><span class="n"><em>$13K+</em></span><span class="l">Value</span></div>
+          </div>
+          <div class="gifts-eb">— ALL EIGHT GIFTS —</div>
+          <div class="kit-list">
+            <div class="krow"><span class="kn">i.</span><span class="knm">Personalised welcome gift</span><span class="kv">Founder</span><span class="kdots"><i class="on-1"></i><i class="on-2"></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">ii.</span><span class="knm">2 WordPress site audits</span><span class="kv">$598</span><span class="kdots"><i class="on-1"></i><i class="on-2"></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">iii.</span><span class="knm">Sales landing page</span><span class="kv">$1,500</span><span class="kdots"><i></i><i class="on-2"></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">iv.</span><span class="knm">Pressable + Jetpack (1 yr)</span><span class="kv">$1,149</span><span class="kdots"><i class="on-1"></i><i class="on-2"></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">v.</span><span class="knm">5-page custom WP site</span><span class="kv">$3,500+</span><span class="kdots"><i></i><i></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">vi.</span><span class="knm">AI cold outreach engine</span><span class="kv">$2,000+</span><span class="kdots"><i></i><i class="on-2"></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">vii.</span><span class="knm">LinkedIn + 365-day content</span><span class="kv">$4,500+</span><span class="kdots"><i></i><i></i><i class="on-3"></i></span></div>
+            <div class="krow"><span class="kn">viii.</span><span class="knm">WordPress.com hosting (1 yr)</span><span class="kv">$300</span><span class="kdots"><i class="on-1"></i><i class="on-2"></i><i class="on-3"></i></span></div>
+          </div>
+          <div class="kit-legend">
+            <span><i style="background:var(--violet)"></i>Explorer</span>
+            <span><i style="background:var(--royal)"></i>Alliance</span>
+            <span><i style="background:var(--coral)"></i>Elite</span>
+          </div>
+          <div class="qrline">
+            <div class="qr" id="ed_qr3"></div>
+            <div class="meta">
+              <div class="cta">Scan to <em>claim</em><br>your kit.</div>
+              <div class="url">ninegravity.com/wceu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p4">
+        <div class="inner">
+          <div class="eyebrow">— PARTNERSHIP TIERS —</div>
+          <h2 class="h">One commitment.<br><em>Three</em> tiers.</h2>
+          <div class="callout">
+            <span class="quote">"</span>
+            <p>These are <em>project-based outsourcing commitments</em>, not subscriptions. You only pay for delivered work, and the commitment unlocks the gifts.</p>
+          </div>
+          <div class="tiers">
+            <div class="tier t1">
+              <span class="marker">i.</span>
+              <div><div class="tn"><em>Explorer</em></div><div class="tsub">Free · 1 testimonial</div></div>
+              <div class="tclaim">1 entry-level gift</div>
+            </div>
+            <div class="tier t2 popular">
+              <span class="marker">ii.</span>
+              <div><div class="tn"><em>Alliance</em></div><div class="tsub">$2,999 / yr commitment</div></div>
+              <div class="tclaim">Any 2 mid-tier gifts</div>
+            </div>
+            <div class="tier t3">
+              <span class="marker">iii.</span>
+              <div><div class="tn"><em>Elite</em></div><div class="tsub">$5,999 / yr commitment</div></div>
+              <div class="tclaim">1 large + 2 mid-tier</div>
+            </div>
+          </div>
+          <div class="audience">
+            <div class="aud-eb">— WHO IT'S FOR —</div>
+            <h3 class="aud-h">You're in the <em>right place</em> if you're:</h3>
+            <ul>
+              <li><span class="n">i.</span><span>A small agency owner</span></li>
+              <li><span class="n">ii.</span><span>A solo agency owner <em>(under 25 staff)</em></span></li>
+              <li><span class="n">iii.</span><span>A creative agency owner</span></li>
+              <li><span class="n">iv.</span><span>A marketing agency</span></li>
+              <li><span class="n">v.</span><span>An IT agency offering web / WordPress</span></li>
+              <li><span class="n">vi.</span><span>A digital agency</span></li>
+            </ul>
+          </div>
+          <div class="contact-line">hello@ninegravity.com&nbsp;&nbsp;|&nbsp;&nbsp;+91-9979400491</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><span class="num">iii.</span> Contact spread · Skip the inbox · Stay in touch</div>
+    <div class="spread">
+
+      <div class="panel p6">
+        <div class="inner">
+          <div class="eyebrow">SKIP THE INBOX</div>
+          <h2 class="h">
+            <span class="title-line">
+              <span>Text us.</span>
+              <span class="text-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 10h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-8 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="rgba(232,117,138,.12)"/>
+                  <circle cx="16" cy="22" r="1.6" fill="currentColor" stroke="none"/>
+                  <circle cx="22" cy="22" r="1.6" fill="currentColor" stroke="none"/>
+                  <circle cx="28" cy="22" r="1.6" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+            </span>
+            <em>We don't bite.</em>
+          </h2>
+          <p class="body">We promise not to add you to a 12-email drip campaign. We don't even know how to set one up.</p>
+          <div class="qr-stage">
+            <div class="qr-big" id="ed_qr6"></div>
+            <div class="qr-caption">Scan to <em>connect</em><span class="arr">→</span></div>
+            <div class="qr-sub">Fast-ish. <em>We're human.</em></div>
+          </div>
+          <div class="foot">
+            <img class="ng-mark" src="assets/logos/ng-logo.png" alt="NineGravity">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p7">
+        <div class="inner">
+          <div class="eyebrow">WE'D LIKE TO STAY IN TOUCH</div>
+          <h2 class="h">Your details,<br><em>our memory.</em></h2>
+          <p class="body">You took a gift. We'd love to remember you for more than 30 seconds.</p>
+          <div class="form">
+            <div class="field"><span class="lbl">Name</span><span class="line"></span></div>
+            <div class="field"><span class="lbl">Company</span><span class="line"></span></div>
+            <div class="field"><span class="lbl">Website</span><span class="line"></span></div>
+            <div class="field"><span class="lbl">Email</span><span class="line"></span></div>
+            <div class="form-emoji">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="currentColor">
+                  <path d="M16 28s-11-6.8-11-15a6.5 6.5 0 0 1 11-4.7A6.5 6.5 0 0 1 27 13c0 8.2-11 15-11 15z"/>
+                </svg>
+              </span>
+              <span class="note">Fill with <em>love.</em></span>
+            </div>
+          </div>
+          <div class="no-field">
+            <span class="lbl">No.</span>
+            <span class="line"></span>
+          </div>
+          <div class="foot">
+            <img class="ng-mark" src="assets/logos/ng-logo.png" alt="NineGravity">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>v5 — Editorial · Fraunces serif</h2>
+      <p>Display set in <em>Fraunces</em>, body in <em>Inter Tight</em>, eyebrows in <em>JetBrains Mono</em>. Cover &amp; back use a custom Mystic-generated coral/violet artwork; Panel 2 has a watercolor wash bleeding from the corner.</p>
+      <ul>
+        <li>No card boxes — content separated by <em>hairlines</em> and Roman numerals (i. ii. iii.) set in Fraunces italic.</li>
+        <li>Live QR codes encoding <code>ninegravity.com/wceu?utm_source=brochure&amp;utm_medium=print&amp;utm_campaign=wceu-2026</code>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+  const qrUrl = "https://ninegravity.com/wceu?utm_source=brochure&utm_medium=print&utm_campaign=wceu-2026";
+  document.addEventListener("DOMContentLoaded", function(){
+    new QRCode(document.getElementById("ed_qr3"), { text: qrUrl, width: 72, height: 72, colorDark : "#1A0533", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.M });
+    new QRCode(document.getElementById("ed_qr5"), { text: qrUrl, width: 74, height: 74, colorDark : "#1A0533", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.M });
+    new QRCode(document.getElementById("ed_qr6"), { text: qrUrl, width: 180, height: 180, colorDark : "#1A0533", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.M });
+  });
+</script>
+</body>
+</html>
